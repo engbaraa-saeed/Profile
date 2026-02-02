@@ -1,0 +1,782 @@
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:root {
+  --primary-color: #f9c31f;
+  --secondary-color: #34d399;
+  --brown: #231e0f;
+  --bg-primary: #ecf0f3;
+  --bg-secondary: #033b4a;
+
+  --padding-top: 100px;
+  --padding-bottom: 100px;
+
+  --main-transition: 0.3s;
+}
+html {
+  scroll-behavior: smooth;
+  font-family: cursive;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background-color: black;
+  /* الي هو المساحة الي بيمشي فيها السكرول (المسار) */
+}
+::-webkit-scrollbar-thumb {
+  /* لون السكرول نفسه */
+  background-color: #fb2576;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #fb2550;
+}
+.container {
+
+  width: 600px;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* small */
+@media (min-width: 768px) {
+  .container {
+    width: 750px;
+  }
+}
+
+/* medium */
+@media (min-width: 992px) {
+  .container {
+    width: 720px;
+  }
+}
+
+/* large */
+@media (min-width: 1200px) {
+  .container {
+    width: 1170px;
+  }
+}
+
+/* !-------------------- */
+/* !start header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /*! عشان يضل فوق كل شي */
+  background-color: #f9c31f; /* انقل اللون هنا */
+  border-bottom: 1px solid #ccc;
+}
+.header .container {
+  background-color: transparent;
+}
+.header .container .navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /*عشان ييجي العنصر بالنص */
+  max-width: 1100px;
+  margin: auto;
+  padding: 10px 15px;
+  position: relative;
+}
+.header .navbar .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header .navbar .logo img {
+  width: 60px;
+  border-radius: 50%;
+  margin-right: 20px;
+}
+
+.header .navbar .logo .name {
+  color: var(--brown);
+  font-size: 24px;
+  font-weight: 600;
+  transition: var(--main-transition);
+  /* *بدي اعمل الارتفاع للهيدر هوا هذا الصح اصلاً */
+  height: 72px;
+  /* بدي اوسط الكلام  */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.header .navbar .logo .name:hover {
+  color: white;
+}
+.header .navbar ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.header .navbar ul li {
+  font-size: 20px;
+}
+.header .navbar ul li a {
+  padding: 0 15px;
+  height: 72px;
+  color: var(--brown);
+  font-weight: 600;
+  transition: var(--main-transition);
+  position: relative;
+}
+.header .navbar ul li a:hover {
+  /* color: #fb2576; */
+}
+.header .navbar ul li a::before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  background-color: black;
+  left: 0;
+  bottom: -10px;
+  transition: var(--main-transition);
+}
+
+.header .navbar ul li a:hover::before {
+  width: 100%;
+  /* background-color: var(--secondary-color); */
+  background-color: var(--brown);
+}
+/* !------------------ */
+.header .navbar .toogle-menu {
+  color: white;
+  font-size: 22px;
+  position: relative;
+}
+.header .navbar .toogle-menu:hover + ul {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  right: -10px;
+  padding: 10px;
+
+  width: fit-content;
+  background-color: #ccc;
+  z-index: 1000;
+}
+@media (min-width: 768px) {
+  .header .navbar .toogle-menu {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .header .navbar ul {
+    display: none;
+  }
+}
+/* !end header */
+/* !start headerContent  */
+.headerContent {
+  background-color: #231e0f;
+  padding-top: 80px; /* مسافة تساوي تقريباً ارتفاع الهيدر */
+}
+.headerContent .container {
+  min-height: calc(100vh - 80px);
+  /* 100-حجم الهيدر */
+  display: flex;
+  align-items: center;
+  /* هذا عشان اجيبه لنص الصفحة لانه بيكون طالع فووق */
+  justify-content: space-around;
+}
+@media (max-width: 767px) {
+  .headerContent .container {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.headerContent .text {
+}
+
+.headerContent .text p:first-of-type {
+  color: var(--secondary-color);
+  font-weight: 600;
+  font-size: 20px;
+}
+.headerContent .text h1 {
+  font-size: 60px;
+  color: #f9c31f;
+  margin-bottom: 10px;
+}
+.headerContent .text p:last-of-type span {
+  color: var(--secondary-color);
+  font-weight: bolder;
+}
+.headerContent .text p:last-of-type {
+  color: white;
+  font-size: 20px;
+}
+.headerContent img {
+  max-width: 100%;
+  width: 250px;
+  border-radius: 15px;
+  padding: 5px;
+  animation: lamp 2s linear infinite;
+}
+@keyframes lamp {
+  50% {
+    background-color: var(--primary-color);
+  }
+}
+.headerContent .text .icon {
+  display: flex;
+  align-items: center;
+}
+.headerContent .text .icon i {
+  color: #fff;
+  background-color: #313131;
+  border: 1px solid var(--primary-color);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  width: 45px;
+  height: 45px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin-right: 10px;
+  margin-top: 30px;
+  margin-bottom: 40px;
+}
+.headerContent .text .icon i:hover {
+  background-color: var(--secondary-color);
+  color: var(--brown);
+  border-radius: 50%;
+  border-color: transparent;
+  font-weight: bolder;
+  transform: translateY(-5px);
+}
+.headerContent .button {
+  padding: 10px 15px;
+  border-radius: 10px;
+  color: var(--brown);
+  background-color: var(--primary-color);
+  transition: var(--main-transition);
+  font-weight: bolder;
+}
+.headerContent .button span {
+  font-size: 10px;
+  background-color: var(--brown);
+  border-radius: 50%;
+  padding: 4px;
+  color: var(--primary-color);
+  display: inline-block; /* ضروري عشان يشتغل الـ transform */
+  vertical-align: middle;
+  animation: up-down 2s ease-in-out infinite;
+}
+@keyframes up-down {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px); /* المسافة اللي بنزلها السهم */
+  }
+}
+.headerContent .button:hover {
+  background-color: var(--secondary-color);
+  color: var(--brown);
+}
+.headerContent .button:hover span {
+  color: var(--secondary-color);
+}
+/*! end headerContent  */
+/* !start about */
+.about {
+  padding-top: var(--padding-top);
+  padding-bottom: var(--padding-bottom);
+}
+.about .container {
+}
+/* !كلااااس عاااام */
+.main-title h1 {
+  text-align: center;
+  color: var(--brown);
+
+  font-size: 40px;
+  margin-bottom: 50px;
+  position: relative;
+}
+.main-title h1::before {
+  content: "";
+  position: absolute;
+  width: 80px; /* طول الخط الأخضر */
+  height: 2px; /* سمك الخط */
+  background-color: #2ecc71; /* تأكد من إضافة اللون الأخضر هنا */
+
+  /* التعديل الجوهري هنا للتوسيط */
+  left: 50%;
+  bottom: -10px; /* المسافة بين النص والخط */
+  transform: translateX(-50%);
+}
+/* !-------------------- */
+
+.about .content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.about .content .text {
+  width: 700px;
+}
+.about .content .text h2 {
+  font-weight: bolder;
+  font-size: 40px;
+}
+.about .content .text h2 span {
+  color: var(--secondary-color);
+}
+.about .content .text p {
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+.about .content .info {
+  font-size: 20px;
+}
+.about .content .info p {
+  margin-bottom: 20px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #ccc;
+}
+.about .content .info p span {
+  font-weight: bolder;
+  color: var(--brown);
+}
+/* !end about */
+/* !start skills */
+.skills {
+  background-color: var(--bg-secondary);
+  padding-top: var(--padding-top);
+  padding-bottom: var(--padding-bottom);
+}
+.skills .main-title h1 {
+  color: white;
+}
+.skills .main-title span {
+  color: var(--secondary-color);
+}
+.skills .container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background-color: #0b2e37;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+.skills .box {
+  background-color: black;
+  border-radius: 15px;
+  align-items: center;
+  padding: 20px;
+  transition: var(--main-transition);
+}
+.skills .box:hover {
+  box-shadow: 8px 8px 8px var(--primary-color);
+}
+.skills .box img {
+  width: 50px;
+  padding: 10px;
+  border-radius: 20px;
+}
+.skills .box p {
+  color: white;
+}
+/* !end skills */
+/* !start services */
+.services {
+  padding-top: var(--padding-top);
+  padding-bottom: var(--padding-bottom);
+  background-color: #f2fff7;
+}
+.services .main-title img {
+  width: 50px;
+  border-radius: 50%;
+}
+.services .main-title span {
+  color: var(--secondary-color);
+}
+.services .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+.services .box {
+  background-color: white;
+  border: 2px solid var(--bg-secondary);
+  border-radius: 15px;
+  text-align: center;
+  padding: 15px;
+  box-shadow: 10px 10px 10px #ccc;
+}
+.services .box img {
+  width: 100px;
+  margin: 10px 0;
+  border-radius: 15px;
+}
+.services .box h2 {
+  color: var(--bg-secondary);
+}
+.services .box p {
+  margin: 15px 0;
+}
+/* !end services */
+/* !start portfolio  */
+.portfolio {
+  background-color: var(--bg-secondary);
+  padding-top: var(--padding-top);
+  padding-bottom: var(--padding-bottom);
+}
+.portfolio .main-title h1 {
+  color: white;
+}
+.portfolio .main-title span {
+  color: var(--secondary-color);
+}
+.portfolio .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+.portfolio .box {
+  background-color: white;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: var(--main-transition);
+}
+.portfolio .box:hover {
+  transform: scale(0.98);
+}
+.portfolio .box img {
+  max-width: 100%;
+  border-radius: 15px 15px 0 0;
+  border-bottom: 1px solid #ccc;
+}
+.portfolio .box .title {
+  padding: 10px 0 15px 10px;
+}
+.portfolio .box h2 {
+  color: var(--bg-secondary);
+  margin-bottom: 10px;
+}
+.portfolio .box a {
+  color: var(--secondary-color);
+  transition: var(--main-transition);
+}
+.portfolio .box a:hover {
+  color: #fb2576;
+}
+/* !end portfolio  */
+/* !start contact */
+.contact {
+  background-color: #f2fff7;
+  padding-top: var(--padding-top);
+  padding-bottom: var(--padding-bottom);
+
+}
+
+.contact .main-title h1 {
+  color: #033b4a;
+}
+.contact .main-title i {
+  color: var(--secondary-color);
+}
+.contact .main-title span {
+  color: var(--secondary-color);
+}
+.contact .container {
+}
+.contact .box {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ column-gap: 10px;
+ background-color: white;
+ border-radius: 15px;
+ padding: 40px 70px 40px 40px;/*! !!*/
+ box-shadow: 0px 0px 20px 7px var(--brown);
+ animation: up 3s ease-in-out infinite;
+}
+@keyframes up {
+  50% {
+   transform: translateY(10px);
+  }
+}
+.contact .box:hover {
+  animation-play-state: paused;
+}
+.contact .image {
+  width: 300px;
+  border-radius: 15px;
+}
+.contact form {
+  /* display: flex;
+  flex-direction: column;
+  width: 600px; */
+}
+.contact form input,
+.contact .box form textarea {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin:15px 0;
+  background-color: #f2fff7;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: inherit;
+  transition: var(--main-transition);
+}
+.contact form input::placeholder {
+  transition: opacity 0.5s;
+}
+.contact .box form textarea::placeholder {
+  transition: opacity 0.5s;
+}
+.contact form input:focus,
+.contact .box form textarea:focus {
+ border-color: var(--secondary-color); /* تغيير لون الإطار عند الكتابة */
+    box-shadow: 0 0 5px rgba(52, 211, 153, 0.3); /* توهج بسيط */
+  outline: none;
+}
+.contact form input:focus::placeholder,
+.contact .box form textarea:focus::placeholder {
+  opacity: 0;
+}
+
+.contact .box form button {
+  width: fit-content;
+  margin-top: 20px;
+  padding: 5px 15px;
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  transition: 0.5s;
+  cursor: pointer;
+}
+.contact .box form button:hover{
+  background-color:#fb2576;
+  transform: scale(1.05);
+
+
+}
+/* !end contact */
+/* !start footer */
+.footer {
+  background-color: #1c211b;
+  color: white; 
+  padding: 20px 0;
+  text-align: center;
+}
+.footer span {
+  color: var(--secondary-color);
+}
+/* !end footer */
+/* !tablet responsev */
+@media (max-width:991px) {
+  .headerContent .container {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 50px;
+  }
+  .headerContent .text .icon{
+    justify-content: center;
+  }
+  .skills .container{
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .contact .box{
+    grid-template-columns: 1fr;
+  }
+.contact .box img{
+  display: none;
+}
+/*  */
+.about .content{
+  flex-direction: column;
+  text-align: center;
+  padding: 40px;
+}
+.about .content .info{
+  margin-top: 20px;
+}
+  .contact .box form button{
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+  }
+}
+/* !tablet responsev */
+/* !mobail responsev */
+@media (max-width:767px) {
+  .container{
+    width: 100% !important;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .header .navbar .logo .name {
+    font-size: 20px;
+  }
+  .about .content .text{
+    width: 100%;
+  }
+  /* معالجة خروج الصورة عن الخلفية  */
+  .headerContent .container{
+    flex-direction: column-reverse;
+  padding-top: 20px;
+    padding-bottom: 20px;
+  } .headerContent img{
+    width: 200px;
+    margin-bottom: 20px;
+  }
+  .headerContent .text h1{
+        font-size: 40px;
+  }
+  .headerContent .text .icon i{
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 20px 5px 30px;
+  }
+  .about .content .text h2,
+  .skills .main-title h1,
+    .main-title h1 {
+    font-size: 28px;
+  }
+  /* form */
+  .contact .box{
+    padding: 20px 15px ;
+    width: 100%;
+    margin: 0 auto;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.1); /* ظل أنعم ليناسب الجوال */
+  }
+  .contact .box form button {
+        width: 100%; /* جعل زر الإرسال بعرض النموذج كاملاً لسهولة الضغط في الجوال */
+        padding: 12px;
+        font-size: 18px;
+    }/* إعدادات أيقونة المنيو (3 شحطات) */
+  .header .navbar .toogle-menu {
+    display: block;
+    cursor: pointer;
+    color: var(--brown);
+    font-size: 28px;
+    padding: 10px;
+    z-index: 1001;
+  }
+
+  /* --- تنسيق القائمة الاحترافي الجديد --- */
+  .header .navbar ul {
+    display: none; 
+    flex-direction: column;
+    position: absolute;
+    top: 100%; /* تظهر أسفل الهيدر مباشرة */
+    right: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.98); /* أبيض بلمسة شفافة */
+    border-bottom: 4px solid var(--primary-color);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); /* ظل قوي ليفصلها عن صورة البروفايل */
+    z-index: 1000;
+    padding: 10px 0;
+  }
+
+  /* ظهور المنيو عند الهوفر */
+  .header .navbar .toogle-menu:hover + ul,
+  .header .navbar ul:hover {
+    display: flex;
+    animation: slideDown 0.4s ease forwards;
+  }
+
+  /* تنسيق الروابط داخل المنيو */
+  .header .navbar ul li {
+    width: 100%;
+  }
+
+  .header .navbar ul li a {
+    display: block;
+    padding: 15px 25px;
+    color: var(--brown);
+    font-weight: bold;
+    font-size: 18px;
+    text-align: left; /* أو center حسب رغبتك */
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s ease;
+  }
+
+  /* تأثير الهوفر على الروابط */
+  .header .navbar ul li a:hover {
+    background-color: var(--primary-color);
+    color: white;
+    padding-left: 35px; /* حركة انزلاق بسيطة لليمين */
+  }
+
+  /* إلغاء الخط السفلي القديم */
+  .header .navbar ul li a::before {
+    display: none;
+  }
+
+  /* نموذج التواصل */
+  .contact .box {
+    padding: 20px 15px;
+    width: 100%;
+    margin: 0 auto;
+    grid-template-columns: 1fr;
+  }
+
+  .contact .box form button {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+  }
+}
+
+
+/* حركة انزلاق القائمة من الأعلى */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* حركة الدخول ناعمة */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* !mobail responsev */
